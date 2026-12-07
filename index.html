@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitobxonlar olami</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#101c3d,#283c75);color:white;text-align:center}
+header{padding:28px 12px}
+header h1{font-size:27px;color:#ffd166}
+header p{color:#dce5ff;line-height:1.5}
+.card{background:white;color:#172449;max-width:600px;margin:15px auto;padding:23px;border-radius:20px;width:92%;box-shadow:0 8px 25px #0005}
+button{border:0;border-radius:12px;padding:13px 18px;margin:6px;background:#536dfe;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#304ffe}
+button:disabled{opacity:.55;cursor:default}
+.answer{display:block;width:100%;margin:9px 0;background:#edf0ff;color:#172449;border:2px solid #dce1ff}
+.answer:hover{background:#dce3ff}
+.score{color:#e59b00;font-size:20px;font-weight:bold}
+.hidden{display:none}
+#question{white-space:pre-line;line-height:1.5}
+#result{font-weight:bold;margin:15px 0;line-height:1.5}
+input,textarea{font:inherit}
+footer{padding:25px;color:#bdc9ee}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 KITOBXONLAR OLAMI</h1>
+<p>«Yo‘l-yo‘l pijama kiygan bolakay» asari bo‘yicha qiziqarli o‘yinlar</p>
+</header>
+
+<section class="card">
+<h2>🎮 Bosh menyu</h2>
+<p>O‘yinlardan birini tanlang, savollarga javob bering va ball to‘plang!</p>
+<button onclick="startQuiz()">🧠 Bilimlar testi</button>
+<button onclick="startWords()">🔤 So‘z topish</button>
+<button onclick="startOpen()">💡 Fikrlash savollari</button>
+<p class="score">⭐ Ball: <span id="score">0</span></p>
+</section>
+
+<section class="card hidden" id="game">
+<h2 id="gameTitle"></h2>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="result" aria-live="polite"></p>
+<button id="next" class="hidden" onclick="nextQuestion()">Keyingi ➜</button>
+<button onclick="home()">🏠 Bosh menyu</button>
+</section>
+
+<section class="card">
+<h2>🏆 O‘yin qoidalari</h2>
+<p>• Har bir to‘g‘ri javob uchun 10 ball.</p>
+<p>• Savollarga diqqat bilan javob bering.</p>
+<p>• Fikrlash savollarida o‘z mulohazangizni yozing.</p>
+</section>
+<footer>© 2026 | Kitobxonlar olami</footer>
+
+<script>
+let score=0,index=0,mode="quiz";
+
+const quiz=[
+["Asarning muallifi kim?",["Jon Boyn","Abdulla Qodiriy","G‘afur G‘ulom"],0],
+["Asarning bosh qahramoni kim?",["Shmuel","Bruno","Pavel"],1],
+["Brunoning opasi kim?",["Gretel","Mariya","Elza"],0],
+["Brunoning oilasi qayerga ko‘chib boradi?",["Londonga","Qishloqqa","Out-Withga"],2],
+["Bruno yangi joyda kim bilan tanishadi?",["Shmuel","Pavel","Kotler"],0],
+["Shmuel qayerda yashaydi?",["Qal'ada","Panjara ortidagi lagerda","Brunoning uyida"],1],
+["Bruno va Shmuelning do‘stligi nimaga asoslangan?",["Boylikka","Do‘stlik va ishonchga","Musobaqaga"],1],
+["Bruno necha yoshda?",["9 yoshda","8 yoshda","12 yoshda"],1],
+["Asarning muhim g‘oyalaridan biri nima?",["Mehr-oqibat va insoniylik","Boylik","Mashhurlik"],0],
+["Asar qaysi davr voqealari bilan bog‘liq?",["Qadimgi Rim","Ikkinchi jahon urushi","Kelajak"],1]
+];
+
+const words=[
+["BRUNO","Bosh qahramonning ismi"],
+["SHMUEL","Brunoning do‘sti"],
+["GRETEL","Brunoning opasi"],
+["DO‘STLIK","Asarning muhim mavzusi"],
+["MUALLIF","Kitobni yozgan inson"]
+];
+
+const openQuestions=[
+"Bruno va Shmuelning do‘stligidan qanday xulosa chiqarish mumkin?",
+"Asarda insoniylik qanday namoyon bo‘ladi?",
+"Sizningcha, haqiqiy do‘st qanday bo‘lishi kerak?",
+"Asarning qaysi voqeasi sizda kuchli taassurot qoldirdi? Nima uchun?",
+"Kitobning asosiy g‘oyasini bir jumlada ifodalang."
+];
+
+function show(){
+ document.getElementById("game").classList.remove("hidden");
+ document.getElementById("result").textContent="";
+ document.getElementById("next").classList.add("hidden");
+ document.getElementById("score").textContent=score;
+}
+function startQuiz(){mode="quiz";index=0;document.getElementById("gameTitle").textContent="🧠 Bilimlar testi";show();renderQuiz();}
+function renderQuiz(){
+ if(index>=quiz.length){finish();return;}
+ let q=quiz[index];
+ document.getElementById("progress").textContent="Savol "+(index+1)+" / "+quiz.length;
+ document.getElementById("question").textContent=q[0];
+ let box=document.getElementById("answers");box.innerHTML="";
+ q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>check(i,q[2]);box.appendChild(b);});
+}
+function check(choice,correct){
+ let r=document.getElementById("result");
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ if(choice===correct){score+=10;r.textContent="🎉 To‘g‘ri! +10 ball";}
+ else{r.textContent="❌ Noto‘g‘ri. To‘g‘ri javob: "+quiz[index][1][correct];}
+ document.getElementById("score").textContent=score;
+ document.getElementById("next").classList.remove("hidden");
+}
+function startWords(){mode="words";index=0;document.getElementById("gameTitle").textContent="🔤 So‘z topish";show();renderWord();}
+function renderWord(){
+ if(index>=words.length){finish();return;}
+ let w=words[index],mixed=w[0].split("").sort(()=>Math.random()-.5).join(" ");
+ document.getElementById("progress").textContent="Topshiriq "+(index+1)+" / "+words.length;
+ document.getElementById("question").textContent="Harflarni to‘g‘ri tartibga keltiring: "+mixed+"\nMaslahat: "+w[1];
+ let box=document.getElementById("answers");box.innerHTML="";
+ let inp=document.createElement("input");inp.placeholder="Javobni yozing";inp.autocomplete="off";
+ inp.style.cssText="padding:13px;width:90%;border-radius:10px;border:2px solid #536dfe;font-size:18px";
+ box.appendChild(inp);
+ let b=document.createElement("button");b.textContent="Tekshirish";
+ b.onclick=()=>{
+  if(inp.value.trim().toUpperCase().replaceAll(" ","")===w[0]){
+   score+=10;document.getElementById("result").textContent="Ajoyib! +10 ball 🎉";
+   document.getElementById("score").textContent=score;b.disabled=true;inp.disabled=true;
+   document.getElementById("next").classList.remove("hidden");
+  }else{document.getElementById("result").textContent="Javob mos kelmadi. Yana urinib ko‘ring!";}
+ };
+ box.appendChild(b);
+}
+function startOpen(){mode="open";index=0;document.getElementById("gameTitle").textContent="💡 Fikrlash savollari";show();renderOpen();}
+function renderOpen(){
+ if(index>=openQuestions.length){finish();return;}
+ document.getElementById("progress").textContent="Savol "+(index+1)+" / "+openQuestions.length;
+ document.getElementById("question").textContent=openQuestions[index];
+ let box=document.getElementById("answers");box.innerHTML="";
+ let t=document.createElement("textarea");t.placeholder="Fikringizni shu yerga yozing...";
+ t.style.cssText="width:100%;height:100px;padding:12px;border-radius:10px;font-size:16px;border:2px solid #536dfe";
+ box.appendChild(t);
+ let b=document.createElement("button");b.textContent="Javobni yuborish";
+ b.onclick=()=>{
+  if(t.value.trim().length<5){document.getElementById("result").textContent="Javobingizni biroz kengroq yozing.";return;}
+  score+=10;document.getElementById("result").textContent="Javob qabul qilindi! +10 ball ⭐";
+  document.getElementById("score").textContent=score;b.disabled=true;t.disabled=true;
+  document.getElementById("next").classList.remove("hidden");
+ };
+ box.appendChild(b);
+}
+function nextQuestion(){index++;if(mode==="quiz")renderQuiz();else if(mode==="words")renderWord();else renderOpen();}
+function finish(){
+ document.getElementById("progress").textContent="O‘yin tugadi!";
+ document.getElementById("question").textContent="🏆 Tabriklaymiz! O‘yin yakunlandi.";
+ document.getElementById("answers").innerHTML="<h2>⭐ "+score+" ball</h2>";
+ document.getElementById("result").textContent="Harakat qilganingiz uchun rahmat!";
+ document.getElementById("next").classList.add("hidden");
+}
+function home(){document.getElementById("game").classList.add("hidden");}
+</script>
+</body>
+</html>￼Enter
