@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b3b">
+<title>Yo‘l-yo‘l pijamadagi bola — O‘yinlar</title>
+<style>
+:root{--navy:#172b3b;--blue:#31566c;--sky:#dce9ed;--cream:#f4f0e7;--gold:#d6b36a;--ink:#17232c;--muted:#667780;--white:#fff;--green:#27765c;--red:#a84b4b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e9eff0,#f6f1e8);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b3b,#31566c);color:white;padding:34px 18px 28px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-50px;top:-85px;width:300px;height:300px;border:35px solid #ffffff12;border-radius:50%}
+.hero{max-width:1100px;margin:auto;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:#e0c889;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(29px,5vw,48px);line-height:1.08;margin:10px 0}.sub{max-width:700px;color:#d8e2e5;line-height:1.6}
+.striped{height:9px;background:repeating-linear-gradient(90deg,#dce9ed 0 22px,#31566c 22px 44px);opacity:.85}
+main{max-width:1100px;margin:24px auto;padding:0 16px 50px}.panel{background:#ffffffdf;border:1px solid #d5dfe0;border-radius:20px;padding:20px;box-shadow:0 12px 35px #21374612;margin-bottom:18px}
+.topline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#eaf0f1;color:#294554;padding:8px 12px;border-radius:30px;font-size:13px;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.tab{border:1px solid #cbd7da;background:#fff;border-radius:14px;padding:14px 10px;text-align:left;cursor:pointer;color:var(--ink);font-weight:800;transition:.2s}.tab span{display:block;font-size:23px;margin-bottom:5px}.tab small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.tab.active{background:var(--navy);color:white;border-color:var(--navy);transform:translateY(-2px)}.tab.active small{color:#d5e1e4}
+h2{font-family:Georgia,serif;margin:0 0 8px;font-size:26px}h3{margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}.game{display:none}.game.active{display:block}
+button,.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer;transition:.18s;font-size:14px}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.secondary{background:#e7eef0;color:#233e4d}.gold{background:#b68c3d;color:white}.danger{background:#a84b4b}
+input,textarea{width:100%;padding:12px 13px;border:1px solid #cbd6d9;border-radius:11px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.question{font-size:19px;line-height:1.5;font-weight:750;margin:16px 0}.progress{height:9px;background:#e5ebec;border-radius:20px;overflow:hidden;margin:14px 0}.progress>div{height:100%;background:linear-gradient(90deg,#31566c,#d6b36a);width:0;transition:width .25s}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#fff;color:#243b48;border:1px solid #cbd7da;text-align:left;min-height:54px}.answer.correct{background:#e2f2e9;border-color:#4c9b73;color:#175a3e}.answer.wrong{background:#f8e7e5;border-color:#c66b62;color:#843b35}
+.feedback{margin-top:13px;padding:12px 14px;border-radius:12px;line-height:1.5;background:#eef2f3}.feedback.good{background:#e4f2e9;color:#1d6245}.feedback.bad{background:#f7e9e7;color:#873f39}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hide{display:none!important}.wheelwrap{display:grid;grid-template-columns:minmax(240px,1fr) minmax(260px,1fr);gap:22px;align-items:center}.wheel{width:min(320px,80vw);aspect-ratio:1;border-radius:50%;margin:12px auto;background:conic-gradient(#31566c 0 14.4deg,#e5c77f 14.4deg 28.8deg,#6d8995 28.8deg 43.2deg,#f0e8d7 43.2deg 57.6deg,#31566c 57.6deg 72deg,#e5c77f 72deg 86.4deg,#6d8995 86.4deg 100.8deg,#f0e8d7 100.8deg 115.2deg,#31566c 115.2deg 129.6deg,#e5c77f 129.6deg 144deg,#6d8995 144deg 158.4deg,#f0e8d7 158.4deg 172.8deg,#31566c 172.8deg 187.2deg,#e5c77f 187.2deg 201.6deg,#6d8995 201.6deg 216deg,#f0e8d7 216deg 230.4deg,#31566c 230.4deg 244.8deg,#e5c77f 244.8deg 259.2deg,#6d8995 259.2deg 273.6deg,#f0e8d7 273.6deg 288deg,#31566c 288deg 302.4deg,#e5c77f 302.4deg 316.8deg,#6d8995 316.8deg 331.2deg,#f0e8d7 331.2deg 345.6deg,#31566c 345.6deg 360deg);border:8px solid white;box-shadow:0 8px 25px #172b3b25;display:grid;place-items:center;transition:transform 3.2s cubic-bezier(.12,.75,.12,1);position:relative}.wheel:after{content:"";width:64px;height:64px;border-radius:50%;background:#f4f0e7;border:7px solid #d6b36a;box-shadow:0 2px 8px #0003}
+.pointer{font-size:30px;text-align:center;color:#a84b4b}.winner{font:700 24px Georgia,serif;color:#31566c;text-align:center;min-height:34px}
+.name-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.name-fields .name-input{min-width:0}.name-fields .name-input:last-child{grid-column:1/-1}.namechips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{background:#e8eff0;padding:6px 10px;border-radius:20px;font-size:13px}
+.result{text-align:center;padding:24px}.scorebig{font:700 48px Georgia,serif;color:#31566c}.explain{font-size:13px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:#667780;font-size:12px;padding:20px}
+@media(max-width:720px){.tabs{grid-template-columns:1fr 1fr}.wheelwrap{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.panel{padding:16px}.question{font-size:17px}}
+
+body{background:radial-gradient(ellipse at 15% 15%,#d9e4e5 0,transparent 38%),linear-gradient(145deg,#e9eff0 0%,#f3eee4 52%,#dce6e8 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 34px,#31566c 35px 37px,transparent 38px 70px),linear-gradient(180deg,transparent 0 72%,#31566c 72.2% 72.5%,transparent 73%)}
+header{position:relative;z-index:10;overflow:visible;background:linear-gradient(120deg,#101f2c,#1d3c4d 55%,#496b78);padding:27px 18px 34px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.menu-toggle{width:52px;height:48px;padding:0;font-size:25px;background:#ffffff18;border:1px solid #ffffff55;border-radius:14px;flex:none}
+.dropdown-menu{display:none;position:absolute;right:18px;top:82px;width:min(310px,calc(100vw - 36px));padding:9px;background:#f8f6ef;border:1px solid #d4dfe0;border-radius:17px;box-shadow:0 18px 45px #07192555;z-index:20}
+.dropdown-menu.show{display:grid;gap:5px}.dropdown-menu button{background:transparent;color:#203746;text-align:left;border-radius:10px;padding:13px 14px}.dropdown-menu button:hover{background:#e7eef0;transform:none}
+.home-panel{padding:clamp(23px,5vw,42px);background:linear-gradient(145deg,#fffefa,#edf3f2);position:relative;overflow:hidden}
+.home-kicker{color:#ad8640;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:900;margin-bottom:12px}.home-panel h2{font-size:clamp(29px,5vw,42px)}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:23px 0}.home-stats div{padding:16px 12px;border-radius:15px;background:#e9eff0;text-align:center}
+.home-stats strong{display:block;font:700 30px Georgia,serif;color:#31566c}.home-stats span{display:block;color:#657780;font-size:12px;font-weight:700;margin-top:3px}
+.home-note{display:flex;gap:12px;align-items:flex-start;padding:15px;background:#f3eddf;border-radius:14px;margin:16px 0 22px}.home-note>span{font-size:23px;color:#ad8640}.home-note small{display:block;color:#68777c;line-height:1.5;margin-top:4px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}.game-card{min-height:130px;padding:18px;text-align:left;background:linear-gradient(145deg,#fff,#eaf0f1);color:#203746;border:1px solid #d1dcde;border-radius:16px;box-shadow:0 5px 16px #2037460c}.game-card .game-icon{display:block;font-size:29px;margin-bottom:9px}.game-card strong{display:block;font-size:17px}.game-card small{display:block;color:#667780;font-weight:500;margin-top:5px;line-height:1.4}.back-home{margin-bottom:16px;background:#e7eef0;color:#233e4d}
+@media(max-width:520px){.game-grid{grid-template-columns:1fr}.game-card{min-height:100px}}
+.wheel{width:min(340px,84vw);aspect-ratio:1;margin:12px auto;display:block;overflow:visible;transform-origin:50% 50%;transform-box:border-box;transition:transform 3.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 12px 18px #172b3b35)}.wheel:after{display:none}.pointer{font-size:29px;position:relative;z-index:2;margin-bottom:-14px}
+@media(max-width:420px){.name-fields{grid-template-columns:1fr}.name-fields .name-input:last-child{grid-column:auto}}
+@media(max-width:720px){.hero-top h1{max-width:270px}.home-stats{gap:7px}.home-stats div{padding:13px 5px}.home-stats strong{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="hero-top"><div><div class="eyebrow">Adabiyot • Interaktiv sinov</div><h1>Yo‘l-yo‘l pijamadagi bola</h1></div></div>
+<div class="sub">Jon Boyn asari asosida bilim, xotira va tafakkurni sinovdan o‘tkazuvchi interaktiv o‘yinlar.</div></div></header><div class="striped"></div>
+<main>
+<section class="panel home-panel" id="homePanel">
+<div class="home-kicker">Xush kelibsiz</div><h2>Asarni qay darajada bilasiz?</h2>
+<p class="muted">Har bir yo‘nalishda 25 ta murakkab topshiriq mavjud. Har bir o‘yin alohida baholanadi: to‘g‘ri javob uchun 4 ball, jami 100 ball.</p>
+<div class="home-stats"><div><strong>4</strong><span>mustaqil o‘yin</span></div><div><strong>25</strong><span>har bir o‘yinda</span></div><div><strong>100</strong><span>maksimal ball</span></div></div>
+<div class="home-note"><span>✦</span><div><b>Diqqat va tahlil muhim</b><small>Topshiriqlar voqealar, ramzlar, qahramonlar qarori va sabab-oqibatlarni chuqur tahlil qilishni talab etadi.</small></div></div>
+<h2 style="margin-top:24px">O‘yinlardan birini tanlang</h2>
+<div class="game-grid">
+ <button class="game-card" data-game="spin"><span class="game-icon">🎡</span><strong>Ismlar barabani</strong><small>5 ishtirokchini tanlash va savollarga javob berish</small></button>
+ <button class="game-card" data-game="puzzle"><span class="game-icon">🔎</span><strong>Voqea jumboqi</strong><small>Asar voqealari va ramzlarini tahlil qilish</small></button>
+ <button class="game-card" data-game="tf"><span class="game-icon">⚖️</span><strong>To‘g‘ri / noto‘g‘ri</strong><small>25 ta murakkab hukmni tekshirish</small></button>
+ <button class="game-card" data-game="mc"><span class="game-icon">🧠</span><strong>Test</strong><small>4 variantli 25 ta savol</small></button>
+</div></section>
+
+<section class="panel game" id="spin">
+ <button class="back-home" type="button" onclick="showHome()">← Asosiy sahifaga qaytish</button>
+ <h2>🎡 Ismlar barabani</h2><p class="muted">Quyidagi 5 ta alohida maydonga ishtirokchilar ismini bittadan kiriting. Baraban 5 teng bo‘lakka ajraladi va har bir bo‘lakda bittadan ism ko‘rinadi. Aylantirganda tasodifiy ishtirokchi tanlanadi, so‘ng unga asar bo‘yicha savol beriladi. Har bir savol 4 ball.</p>
+ <div class="name-fields" id="nameFields" aria-label="5 ta ishtirokchi ismi">
+  <input class="name-input" type="text" maxlength="24" placeholder="1-ishtirokchi ismi" aria-label="1-ishtirokchi ismi">
+  <input class="name-input" type="text" maxlength="24" placeholder="2-ishtirokchi ismi" aria-label="2-ishtirokchi ismi">
+  <input class="name-input" type="text" maxlength="24" placeholder="3-ishtirokchi ismi" aria-label="3-ishtirokchi ismi">
+  <input class="name-input" type="text" maxlength="24" placeholder="4-ishtirokchi ismi" aria-label="4-ishtirokchi ismi">
+  <input class="name-input" type="text" maxlength="24" placeholder="5-ishtirokchi ismi" aria-label="5-ishtirokchi ismi">
+ </div>
+ <div class="actions"><button id="saveNames">Ismlarni saqlash</button><button class="secondary" id="clearNames">Tozalash</button></div><div class="namechips" id="chips"></div>
+ <div class="wheelwrap"><div><div class="pointer">▼</div><svg class="wheel" id="wheel" viewBox="0 0 320 320" role="img" aria-label="Besh ismli baraban"><g id="wheelGroup"></g><circle cx="160" cy="160" r="27" fill="#f4f0e7" stroke="#d6b36a" stroke-width="7"/></svg><div class="winner" id="winner">Barabanni aylantir!</div><button id="spinBtn" style="display:block;margin:12px auto">Aylantirish</button></div>
+ <div><div class="topline"><span class="pill" id="spinCount">Savol 1 / 25</span><span class="pill" id="spinScore">0 / 100 ball</span></div><div class="progress"><div id="spinProg"></div></div><div class="question" id="spinQ">Avval ismlarni kiriting va barabanni aylantiring.</div><div class="answers" id="spinA"></div><div class="feedback hide" id="spinF"></div><div class="actions"><button id="spinNext" disabled>Keyingi savol</button></div></div></div>
+</section>
+
+<section class="panel game" id="tf">
+ <button class="back-home" type="button" onclick="showHome()">← Asosiy sahifaga qaytish</button>
+ <h2>⚖️ To‘g‘ri yoki noto‘g‘ri</h2><p class="muted">Har bir jumlani asardagi voqealar va qahramonlar bilan solishtir. Savollar oddiy yodlashdan ko‘ra nozik tafsilotlarni tushunishni talab qiladi.</p>
+ <div class="topline"><span class="pill" id="tfCount">Savol 1 / 25</span><span class="pill" id="tfScore">0 / 100 ball</span></div><div class="progress"><div id="tfProg"></div></div><div class="question" id="tfQ"></div><div class="answers"><button class="answer" data-v="true">✓ To‘g‘ri</button><button class="answer" data-v="false">✕ Noto‘g‘ri</button></div><div class="feedback hide" id="tfF"></div><div class="actions"><button id="tfNext" disabled>Keyingi savol</button></div>
+</section>
+
+<section class="panel game" id="mc">
+ <button class="back-home" type="button" onclick="showHome()">← Asosiy sahifaga qaytish</button>
+ <h2>🧠 Bilimdon</h2><p class="muted">To‘rtta variantdan eng aniq javobni tanla. Chalg‘ituvchi variantlar ataylab bir-biriga yaqin tuzilgan.</p>
+ <div class="topline"><span class="pill" id="mcCount">Savol 1 / 25</span><span class="pill" id="mcScore">0 / 100 ball</span></div><div class="progress"><div id="mcProg"></div></div><div class="question" id="mcQ"></div><div class="answers" id="mcA"></div><div class="feedback hide" id="mcF"></div><div class="actions"><button id="mcNext" disabled>Keyingi savol</button></div>
+</section>
+
+<section class="panel game" id="puzzle">
+ <button class="back-home" type="button" onclick="showHome()">← Asosiy sahifaga qaytish</button>
+ <h2>🔎 Voqea jumboqi</h2><p class="muted">Bu bosqichda sabab-oqibat, ramz, nuqtayi nazar va qahramonlar xatti-harakatini tahlil qil. Eng to‘g‘ri javobni tanla.</p>
+ <div class="topline"><span class="pill" id="puzzleCount">Savol 1 / 25</span><span class="pill" id="puzzleScore">0 / 100 ball</span></div><div class="progress"><div id="puzzleProg"></div></div><div class="question" id="puzzleQ"></div><div class="answers" id="puzzleA"></div><div class="feedback hide" id="puzzleF"></div><div class="actions"><button id="puzzleNext" disabled>Keyingi jumboq</button></div>
+</section>
+
+<section class="panel hide" id="finalPanel"><div class="result"><div class="eyebrow" style="color:#b68c3d">Natija</div><h2 id="finalTitle">O‘yin yakunlandi</h2><div class="scorebig" id="finalScore">0 / 100</div><p class="muted" id="finalText"></p><div class="actions" style="justify-content:center"><button id="retry">Qayta boshlash</button><button class="secondary" id="backGames">O‘yinlarga qaytish</button></div></div></section>
+</main>
+<footer>O‘quv-ma’rifiy loyiha. Asar: John Boyne, “The Boy in the Striped Pyjamas”. Sayt natijalarni faqat shu qurilmadagi joriy sessiyada hisoblaydi.</footer>
+<script>
+const data = {
+spin:[
+["Brunoning oilasi Berlindan qayerga ko‘chadi?","“Out-With” deb atalgan joyga.",["Parijga","Londonga","Vena shahriga"],"4"],
+["Brunoning otasi yangi joyda qanday lavozimni egallaydi?","Harbiy lager komendanti lavozimini.",["Maktab direktori","Shifokor","Elchi"],"4"],
+["Bruno yangi uyda nimani eng ko‘p sog‘inadi?","Berlinni, eski uyini va u yerdagi do‘stlarini.",["Faqat pianinosini","Faqat bog‘ni","Faqat xizmatkorni"],"4"],
+["Shmuel bilan Bruno o‘rtasidagi muhim umumiylik nima?","Ular bir kunda tug‘ilgan.",["Bir maktabda o‘qigan","Bir shaharda yashagan","Bir xil familiyali"],"4"],
+["Bruno panjara ortidagi bolani dastlab qanday tasavvur qiladi?","Uning ham o‘ziga o‘xshash bola ekanini ko‘radi.",["Uni askar deb o‘ylaydi","Uni qarindoshi deb biladi","Uni xizmatkor deb biladi"],"4"],
+["Gretel dastlab yangi joyni qanday qabul qiladi?","U avval zerikadi, keyin yangi muhitga moslashishga urinadi.",["Darhol uyiga qaytadi","U yerni yaxshi ko‘rmaydi va doim qo‘rqadi","U yerda maktab ochadi"],"4"],
+["Brunoning buvisi otasining ishiga qanday munosabatda?","U otasining natsistlar xizmatidagi rolini ma’qullamaydi.",["Uni bayram bilan tabriklaydi","U ham shu ishni xohlaydi","Bu haqda hech narsa demaydi"],"4"],
+["Mariya oilada qanday vazifani bajaradi?","U uy xizmatkori bo‘lib ishlaydi.",["Brunoning o‘qituvchisi","Harbiy shifokor","Gretelning dugonasi"],"4"],
+["Pavelning avvalgi kasbi nima bo‘lgan?","U shifokor bo‘lgan.",["U oshpaz bo‘lgan","U muhandis bo‘lgan","U askar bo‘lgan"],"4"],
+["Leytenant Kotlerning xatti-harakatlari qanday tasvirlanadi?","U qo‘pol va hokimiyatga suyanadigan zobit sifatida ko‘rsatiladi.",["Mehribon o‘qituvchi","Brunoning amakisi","Tinchlikparvar ruhoniy"],"4"],
+["Shmuelning oilasi lagerga kelishidan oldin qayerda yashagan?","Polshaning Krakov shahrida.",["Berlinda","Rimda","Londonda"],"4"],
+["Shmuelning otasi yo‘qolishi Bruno uchun nimani anglatadi?","Bruno do‘stiga yordam berishga qaror qiladi.",["U do‘stligidan voz kechadi","U Berlindagi uyiga qochadi","U Kotlerga xat yozadi"],"4"],
+["Bruno va Shmuel do‘stligi qanday rivojlanadi?","Ular panjara yonida muntazam uchrashib, suhbatlashadi.",["Ular birga maktabga qatnaydi","Ular bir uyda yashaydi","Ular birga armiyaga kiradi"],"4"],
+["“Out-With” nomi nimaga ishora qiladi?","Brunoning “Auschwitz” so‘zini bolalarcha noto‘g‘ri talaffuz qilishiga.",["Yangi shaharning haqiqiy nomiga","Brunoning o‘ylab topgan o‘yiniga","Otasi ishlaydigan maktabga"],"4"],
+["Brunoning hikoyadagi cheklangan tushunchasi nimani kuchaytiradi?","O‘quvchi biladigan tarixiy haqiqat bilan bolaning anglamasligi orasidagi keskin farqni.",["Voqealarni kulgili sarguzashtga aylantiradi","Tarixiy mavzuni yo‘q qiladi","Hamma qahramonlarni bir xil ko‘rsatadi"],"4"],
+["Bruno nega panjara ortidagi odamlarning kiyimini bir xil deb o‘ylaydi?","U ularning majburan kiyishga majbur qilingan kiyimini oddiy kiyim deb qabul qiladi.",["U kiyim sotuvchisi bo‘lgani uchun","U kiyimlarni o‘zi tikkan","Ularning hammasi sportchi bo‘lgani uchun"],"4"],
+["Otasi ishining mohiyatini Bruno to‘liq anglaydimi?","Yo‘q, uning bolalarcha nigohi otasining ishining dahshatli mohiyatini tushunmaydi.",["Ha, u hammasini biladi","U otasining ishini boshqaradi","U lager tarixini yozadi"],"4"],
+["Shmuelning bilagidagi holat va tashqi ko‘rinishi nimani ko‘rsatadi?","Uning lagerdagi mahbus sifatidagi og‘ir sharoitini.",["U sport musobaqasiga tayyorligini","U sayohatdan kelganini","U kasb-hunar maktabida o‘qishini"],"4"],
+["Bruno Shmuelni uyida ko‘rib qolganida nima yuz beradi?","Kotler oldida qo‘rqib, Shmuelni tanimasligini aytadi; keyin bundan pushaymon bo‘ladi.",["Uni darhol himoya qiladi","Uni Berlindan kelgan qarindoshi deydi","Kotlerni ishdan bo‘shatadi"],"4"],
+["Brunoning keyinchalik Shmuelga yordam berishi nimani ochadi?","Uning aybdorlik hissi va do‘stlikka sodiqligini.",["Uning mashhur bo‘lish istagini","Uning harbiy bo‘lish orzusini","Uning oilasidan nafratlanishini"],"4"],
+["Asardagi panjara qanday ramziy vazifa bajaradi?","U odamlarni ajratish, tengsizlik va insoniylikdan mahrum etish tizimini ifodalaydi.",["Faqat bog‘ chegarasini bildiradi","Bolalar o‘yin maydonini belgilaydi","Uy xavfsizligini anglatadi"],"4"],
+["Hikoyaning asosiy nuqtayi nazari kimga yaqin?","Voqealar asosan Bruno idroki va cheklangan tushunchasi orqali beriladi.",["Shmuelning kundaligi orqali","Kotlerning xotiralari orqali","Tarixchi olimning ma’ruzasi orqali"],"4"],
+["Yakuniy voqealar qanday tarixiy haqiqatni ochib beradi?","Brunoning begunohligi uni fashistlar tizimining oqibatlaridan asray olmasligini.",["Urush darhol tugaganini","Oila Berlinda qayta birlashganini","Shmuelning qochib ketganini"],"4"],
+["Ota-onaning turli munosabatlari nimani ko‘rsatadi?","Bir oilaning o‘zida ham axloqiy qarashlar va javobgarlik borasida ziddiyat bo‘lishini.",["Oilada hech qanday kelishmovchilik yo‘qligini","Hamma bir xil fikrlashini","Bolalar kattalardan ko‘proq hokimiyatga egaligini"],"4"],
+["Asar o‘quvchini eng avvalo nimaga undaydi?","Inson qadr-qimmati, xurofot, befarqlik va tarixiy xotira haqida o‘ylashga.",["Urushni sarguzasht deb bilishga","Kuch ishlatishni oqlashga","Tarixni unutishga"],"4"]
+],
+tf:[
+["Bruno va Shmuel bir kunda tug‘ilgan.","true","Ularning tug‘ilgan kuni bir xil ekani do‘stlikdagi muhim o‘xshashlikdir."],
+["Brunoning otasi lagerda mahbus sifatida ishlaydi.","false","U lager komendanti, ya’ni tizimning yuqori lavozimli vakili."],
+["Bruno “Out-With” so‘zini joy nomini bolalarcha anglab talaffuz qiladi.","true","Bu nom Auschwitz so‘zining bola tilidagi shakli sifatida ishlatiladi."],
+["Shmuel Polshadan kelgan yahudiy bola sifatida tasvirlanadi.","true","Uning oilasi Krakovdan lagerga olib kelingan."],
+["Bruno panjarani boshidan oxirigacha to‘liq tushunadi.","false","U panjara ortidagi voqelikni anglamaydi."],
+["Mariya Brunoning oilasida uy xizmatkori bo‘lib ishlaydi.","true","U oilaga xizmat qiladi va otasi haqida murakkab fikr bildiradi."],
+["Pavel ilgari shifokor bo‘lgan.","true","Uning oldingi kasbi shifokor ekani hikoyada ochiladi."],
+["Gretel Brunodan kichik singil hisoblanadi.","false","Gretel Brunoning opasi."],
+["Brunoning buvisi otasining natsistlar faoliyatini qo‘llab-quvvatlaydi.","false","Buvi otasining rolidan norozi."],
+["Leytenant Kotler asarda mehribon va kamtar inson sifatida ko‘rsatiladi.","false","U zo‘ravon va qo‘pol xatti-harakatlari bilan ajralib turadi."],
+["Shmuel va Bruno panjara orqali do‘stlashadi.","true","Ularning uchrashuvlari panjara yonida kechadi."],
+["Bruno Shmuelni uyda ko‘rib qolganida uni himoya qiladi.","false","U qo‘rqib, Shmuelni tanimasligini aytadi."],
+["Brunoning Shmuelga bergan va’dasi do‘stlik mas’uliyatini kuchaytiradi.","true","U Shmuelga otasini topishga yordam berishga rozi bo‘ladi."],
+["Asar butunlay Shmuelning birinchi shaxsdagi kundaligi shaklida yozilgan.","false","Hikoya asosan Bruno nuqtayi nazariga yaqin uchinchi shaxs bayoni bilan beriladi."],
+["Panjara faqat ikki bolaning o‘yin joyini ajratib turadi.","false","U lagerdagi majburiy ajratish va insoniy tengsizlik ramzidir."],
+["Bruno lagerdagi odamlarning sharoitini to‘liq anglab yetadi.","false","U ko‘rganlarini bolalarcha talqin qiladi."],
+["Shmuelning otasi yo‘qolishi syujetdagi muhim burilishlardan biridir.","true","Bu Bruno yordam berishga qaror qiladigan sababga aylanadi."],
+["Brunoning oilasi Berlindan yangi joyga ko‘chadi.","true","Otasi yangi lavozimga tayinlangani sababli ko‘chishadi."],
+["Asarda kattalarning mafkuraviy qarashlari bolalar hayotiga ta’sir qilmaydi.","false","Kattalar qarorlari bolalarning taqdiriga bevosita ta’sir ko‘rsatadi."],
+["Bruno va Shmuelning tashqi hayot sharoitlari bir xil bo‘ladi.","false","Ular panjaraning ikki tomonida mutlaqo boshqa sharoitlarda yashaydi."],
+["Bruno Shmuelning kiyimini kiyib, panjara ostidan o‘tadi.","true","U do‘stiga yordam berish uchun mahbus kiyimini kiyadi."],
+["Asar yakuni urush va lager tizimining insoniy oqibatlarini ko‘rsatadi.","true","Yakun bolalarning begunohligi va tizim zo‘ravonligi o‘rtasidagi fojiaviy ziddiyatni ochadi."],
+["Brunoning bolalarcha tushunmasligi o‘quvchiga tarixiy kinoyani sezdiradi.","true","O‘quvchi Bruno anglamagan narsalarni tushunib turadi."],
+["Shmuelning otasi topilgach, Bruno uyiga qaytib ketadi.","false","Ular otani izlash jarayonida lagerdagi guruh ichiga kirib qoladi."],
+["Asar faqat ikki bolaning sarguzashti haqida bo‘lib, tarixiy-axloqiy qatlamga ega emas.","false","Asar xurofot, insoniylik, mas’uliyat va Holokost xotirasi haqida ham fikr uyg‘otadi."]
+],
+mc:[
+["Brunoning oilasi ko‘chishiga bevosita sabab bo‘lgan omil qaysi?","Otasi yangi xizmat lavozimiga tayinlanishi",["Brunoning maktabdan haydalishi","Gretelning turmushga chiqishi","Onasining meros olishi"],0,"Otasi lavozimi sabab oila Berlindan ko‘chadi."],
+["“Out-With” nomining badiiy vazifasi nimada?","Bolaning talaffuzi orqali dahshatli joyni anglamaslikni ko‘rsatadi",["Yangi shaharga hazil nom berish","Lagerni sayyohlik maskani qilish","Otani kulgili qahramonga aylantirish"],0,"Bruno Auschwitz nomini o‘zicha tushunadi."],
+["Shmuelning Krakovdan kelgani qaysi jihatni mustahkamlaydi?","Uning oilasi yahudiylarni ta’qib qilish jarayonida majburan ko‘chirilganini",["U nemis zobiti ekanini","U Brunoning amakivachchasi ekanini","U lagerda tug‘ilganini"],0,"Shmuelning oilasi Polshadan olib kelingan."],
+["Brunoning buvisi va otasi o‘rtasidagi ziddiyat qaysi masalaga borib taqaladi?","Otaning natsistlar tizimidagi faoliyatiga axloqiy munosabat",["Uy jihozlarini tanlashga","Brunoning maktab baholariga","Oilaviy sayohat rejasiga"],0,"Buvi otasining lavozimi va faoliyatini ma’qullamaydi."],
+["Pavel obrazining hikoyadagi ahamiyati nimada?","U mahbuslarning avvalgi hayoti va insoniy qadrini eslatadi",["U lager komendanti bo‘ladi","U Bruno uchun maktab ochadi","U oilani Berlindan olib ketadi"],0,"Pavelning shifokor bo‘lgani uning avvalgi hayotini ko‘rsatadi."],
+["Kotlerning Shmuelga munosabati qaysi mavzuni ochadi?","Hokimiyatdan foydalanib kamsitish va zo‘ravonlik qilish",["Bolalar ta’limidagi tenglik","Oilaviy mehr","Do‘stlikning quvonchi"],0,"Kotler zo‘ravon hokimiyat vakili sifatida tasvirlanadi."],
+["Bruno Shmuelni tanimasligini aytganida, qaysi ichki ziddiyat yuzaga keladi?","Qo‘rquv va o‘zini asrash istagi do‘stlik sadoqatiga qarshi keladi",["Boylik va kambag‘allik","O‘qish va sport","Sayohat va uy yumushlari"],0,"Bruno qo‘rqib do‘stini inkor qiladi, keyin pushaymon bo‘ladi."],
+["Shmuelning otasini izlash qarori syujetda qanday vazifa bajaradi?","Brunoni panjaraning narigi tomoniga o‘tishiga olib keladigan sabab bo‘ladi",["Brunoni maktabga qaytaradi","Gretelni Berlindan olib keladi","Kotlerni komendant qiladi"],0,"Otani izlash yakuniy voqealarga olib keladi."],
+["Asarda bolalar nigohi va tarixiy haqiqat o‘rtasidagi farq qanday usulni yaratadi?","Dramatik kinoya",["Ichki qofiya","Ilmiy izoh","Epik chekinish"],0,"O‘quvchi anglaydigan, Bruno esa anglamaydigan ma’no dramatik kinoya hosil qiladi."],
+["Panjara eng to‘g‘ri qaysi tushunchalar majmuasini anglatadi?","Ajratish, kamsitish va insoniylikni inkor etish",["Erkin sayohat va sarguzasht","Maktab tartibi va intizom","Oila himoyasi va qulaylik"],0,"Panjara jismoniy va mafkuraviy bo‘linish ramzidir."],
+["Gretelning qo‘g‘irchoqlaridan voz kechib, xaritalarga qiziqishi nimani ko‘rsatadi?","Uning ulg‘ayish va atrofdagi mafkuraga moslashish jarayonini",["Uning shifokor bo‘lishini","Uning Shmuel bilan qarindoshligini","Uning otasiga qarshi chiqishini"],0,"Gretelning qiziqishlari va dunyoqarashi o‘zgaradi."],
+["Brunoning Shmuelga dastlabki munosabati qanday?","Uni o‘ziga o‘xshash, suhbatlashish mumkin bo‘lgan bola deb qabul qiladi",["Uni dushman askar deb biladi","Uni otasining yordamchisi deb o‘ylaydi","U bilan gaplashishdan bosh tortadi"],0,"Bruno avval farqlar mohiyatini anglamaydi."],
+["Nima uchun Bruno lagerdagi kiyimni pijama deb o‘ylaydi?","U vaziyatni o‘zining bolalarcha tajribasi bilan izohlaydi",["U kiyim ishlab chiqaruvchi","U kiyimni ilgari kiygan","Shmuel unga shunday deb hazillashgan"],0,"Bolaning cheklangan tushunchasi muhim badiiy vosita."],
+["Mariya obrazining murakkabligi nimada?","U oilaga sodiqlik va otaning avvalgi yaxshiligini eslash orasida qoladi",["U lager boshqaruvini yashirincha olib boradi","U Shmuelning onasi","U Kotlerning singlisi"],0,"Mariya otaning ilgari unga yordam berganini eslaydi, lekin vaziyat murakkab."],
+["Brunoning hikoyadagi asosiy cheklovi nima?","U siyosiy va tarixiy tizimning mohiyatini tushunmaydi",["U gapira olmaydi","U o‘qishni bilmaydi","U hech qachon savol bermaydi"],0,"Bruno ko‘p narsani bola nigohi bilan qabul qiladi."],
+["Qaysi voqea Bruno va Shmuel o‘rtasidagi ishonchni sinaydi?","Brunoning Kotler oldida Shmuelni tanimasligini aytishi",["Birgalikda xarita chizishi","Tug‘ilgan kunlari bir xil bo‘lishi","Panjara yonida uchrashishi"],0,"Bu do‘stlikdagi eng muhim axloqiy sinovlardan biri."],
+["Asarda otaning lavozimi qanday paradoksni yuzaga chiqaradi?","Oila xavfsizligi va farovonligi boshqalarning azobiga asoslangan tizim bilan bog‘lanadi",["U oilani doimiy sayohatga olib chiqadi","U bolalarga tarix o‘rgatadi","U lagerdagi barcha odamlarni ozod qiladi"],0,"Otaning mavqei va lager mahbuslari taqdiri o‘rtasida keskin ziddiyat bor."],
+["Brunoning yakuniy qarori qaysi fazilat bilan bog‘liq?","Do‘stiga yordam berish va va’dasiga sodiq qolish",["Shuhratparastlik","Qasos olish","Boylik orttirish"],0,"U Shmuelga yordam berish uchun xavfli qarorga keladi."],
+["Asar qaysi tarixiy davr bilan bog‘liq?","Ikkinchi jahon urushi davridagi Holokost",["Birinchi jahon urushi","Sovuq urush","Fransuz inqilobi"],0,"Asar natsistlar davri va Holokost fonida kechadi."],
+["Hikoyaning cheklangan uchinchi shaxs bayoni nimaga xizmat qiladi?","O‘quvchini Bruno bilganidan ko‘proq narsani anglash holatida qoldiradi",["Barcha voqealarni Kotler tilidan aytadi","Tarixiy kontekstni butunlay yashiradi","Faqat Shmuel fikrini beradi"],0,"Bu usul dramatik kinoyani kuchaytiradi."],
+["Brunoning ota-onasi munosabatidagi farq nimani ko‘rsatadi?","Vijdon, sukut va hamkorlik masalalarida turlicha axloqiy pozitsiyalar bo‘lishini",["Ularning ikkalasi ham lagerga qarshi kurashganini","Ular bolalarni boshqa shaharga yuborganini","Ular Shmuelning oilasini tanishini"],0,"Onaning ikkilanishi va otaning faoliyati o‘rtasida ziddiyat bor."],
+["Shmuelning ozg‘inligi va holsizligi nimaning natijasi sifatida anglashiladi?","Lagerdagi ochlik va og‘ir sharoitlar",["Sport mashg‘ulotlari","Uzoq sayohatdagi charchoq","Kasb o‘rganish"],0,"Uning tashqi holati lager sharoitini bildiradi."],
+["Yakuniy sahna asarning qaysi g‘oyasini eng kuchli ifodalaydi?","Zo‘ravon tizim begunohlarni ham ayamaydi",["Har qanday sir kulgi bilan tugaydi","Do‘stlik barcha tarixiy muammolarni darhol hal qiladi","Oila har doim xavfdan xoli"],0,"Yakun tarixiy fojiaga ishora qiladi."],
+["Asar nomidagi “yo‘l-yo‘l pijama” nimani anglatadi?","Mahbus kiyimini Bruno oddiy pijama deb tushunishini",["Brunoning bayram kiyimini","Harbiylarning formasini","Maktab formasini"],0,"Nom bolaning tushunchasi va lager haqiqatini qarama-qarshi qo‘yadi."],
+["Asarning axloqiy markaziga eng mos xulosa qaysi?","Insonni guruh yorlig‘i bilan emas, inson sifatida ko‘rish zarur",["Kuchli odam hamma narsada haq","Tarixiy xotira kerak emas","Befarqlik muammoni hal qiladi"],0,"Asar xurofot va insoniylik haqida o‘ylashga undaydi."]
+],
+puzzle:[
+["Bir bola panjara ortidagi tengdoshini ko‘radi, lekin ular orasidagi tarixiy tengsizlikni anglamaydi. Bu holat qaysi badiiy qarama-qarshilikni yuzaga keltiradi?","Bolaning sodda nigohi va o‘quvchining tarixiy bilimi o‘rtasidagi dramatik kinoya",["Ikki qahramonning bir xil mavqei","Hikoyachining voqealardan bexabarligi","Syujetdagi vaqt almashinuvi"],0,"Dramatik kinoya o‘quvchi va qahramon bilimi orasidagi tafovutga tayanadi."],
+["Agar panjara olib tashlansa ham, qahramonlar orasidagi tengsizlik darhol yo‘qolmas edi. Bu fikr panjaraning qaysi ma’nosini ta’kidlaydi?","Panjara faqat jismoniy emas, mafkuraviy va ijtimoiy ajratish ramzi hamdir",["U faqat uy bezagi","U faqat tabiat chegarasi","U faqat bolalar o‘yini uchun kerak"],0,"Asarda ajratish tizimli va mafkuraviy tusga ega."],
+["Bruno do‘stini tanimasligini aytadi, keyin unga yordam berishga urinadi. Bu ketma-ketlik qahramon xarakterining qaysi tomonini ko‘rsatadi?","Qo‘rquv sabab xato qilishi, so‘ng vijdon va sadoqat bilan uni tuzatishga urinishi",["U doimo ataylab yolg‘on gapirishi","U do‘stlikni qadrlamasligi","U faqat mukofot izlashini"],0,"Uning xatosi va keyingi harakati axloqiy o‘sishni ko‘rsatadi."],
+["Shmuel va Bruno tug‘ilgan kunlari bir xil, ammo hayotlari keskin farq qiladi. Bu qarama-qarshilik nimani ochadi?","Insonlar o‘rtasidagi sun’iy ajratish va tengsizlikning adolatsizligini",["Tug‘ilgan kun taqdirni belgilashini","Ular bir oiladan ekanini","Ularning dunyoqarashi aynan bir xil ekanini"],0,"Bir xil yosh va sana, ammo mutlaqo boshqa sharoitlar."],
+["Mariya otaning avvalgi yaxshiligini eslaydi, lekin uning hozirgi lavozimi bilan bog‘liq haqiqatni ham ko‘radi. Bu qanday axloqiy murakkablik?","Shaxsiy minnatdorlik bilan adolatli axloqiy baho o‘rtasidagi ziddiyat",["Pul va sovg‘a tanlovi","Sayohat va uy tanlovi","Bolalik va qarilik ziddiyati"],0,"Mariya otaning unga qilgan yaxshiligini unutmaydi, lekin vaziyat oddiy emas."],
+["Bruno lagerdagi kiyimni “pijama” deb ataydi. Bu so‘z tanlovi qanday ta’sir ko‘rsatadi?","Oddiy bola lug‘ati dahshatli voqelikni noto‘g‘ri nomlab, kinoyani kuchaytiradi",["Lager hayotini kulgili qiladi","Kiyimning haqiqiy kelib chiqishini tasdiqlaydi","Voqealarni fantastikaga aylantiradi"],0,"Bolaning so‘zlari va o‘quvchi anglaydigan haqiqat o‘rtasida keskin farq bor."],
+["Gretelning qiziqishlari o‘zgarishi uning qaysi jarayonga tortilayotganini bildiradi?","Atrofdagi kattalar mafkurasi va muhit ta’sirida dunyoqarashining o‘zgarishi",["Shmuel bilan yashirin do‘stlik","Oilani tark etish","Shifokorlikka tayyorlanish"],0,"Gretel yangi muhit ta’sirida fikrlarini o‘zgartira boshlaydi."],
+["Brunoning otasi o‘z lavozimini muvaffaqiyat deb ko‘radi, buvi esa uni qoralaydi. Bu qarama-qarshilikning markazi nima?","Lavozim va itoatkorlikdan yuqori turadigan axloqiy mas’uliyat",["Avlodlar o‘rtasidagi kiyim didi","Oiladagi moliyaviy reja","Ta’til va ish jadvali"],0,"Asar mansabning o‘zi axloqiy oqlov bo‘la olmasligini ko‘rsatadi."],
+["Nega muallif lager manzaralarini Bruno tushungan darajada cheklaydi?","O‘quvchi bolalarcha idrok orqali haqiqatni yanada keskinroq sezishi uchun",["Tarixiy voqealarni inkor etish uchun","Shmuelning ovozini butunlay yo‘qotish uchun","Asarni faqat komediya qilish uchun"],0,"Cheklangan nigoh badiiy ta’sirni kuchaytiradi."],
+["Shmuelning otasi yo‘qolishi syujetdagi qanday mexanizmni ishga tushiradi?","Brunoning do‘stlik va va’da sabab panjara ortiga kirish qarorini",["Brunoning maktabga qaytishini","Onaning Berlindan ketishini","Gretelning Kotlerga turmushga chiqishini"],0,"Bu izlanish yakuniy burilishga olib keladi."],
+["Pavelning shifokor bo‘lgani nega muhim?","Mahbuslarning lagerdan oldingi kasbi, shaxsi va insoniy hayoti borligini eslatadi",["Uning komendant ekanini bildiradi","Uning Bruno bilan qarindoshligini ko‘rsatadi","Uning askar bo‘lganini isbotlaydi"],0,"Pavel faqat xizmatkor yoki mahbus emas, avvalgi hayoti bor inson."],
+["Kotlerning zo‘ravonligi va Brunoning sukuti bir sahnada ko‘rinsa, o‘quvchi nimani tahlil qiladi?","Hokimiyat zo‘ravonligi va guvohning qo‘rquvdan sukut saqlashi",["Sportdagi raqobat","Oila ichidagi hazil","Bolalar ta’limidagi usul"],0,"Sukut ham axloqiy oqibatlarga ega bo‘lishi mumkin."],
+["Asarda “do‘stlik” tushunchasi nimasi bilan murakkab?","U shaxsiy mehrni ko‘rsatadi, lekin tashqi zo‘ravon tizimni o‘zi to‘xtata olmaydi",["U faqat bir xil kiyim kiyishga bog‘liq","U siyosiy hokimiyat beradi","U tarixiy voqealarni bekor qiladi"],0,"Do‘stlik muhim, ammo tizimning kuchi fojiali darajada katta."],
+["Agar Bruno lagerdagi haqiqatni to‘liq tushunganida, hikoyaning asosiy uslubiy ta’siri qanday o‘zgarardi?","Bolaning bilmasligi va o‘quvchining bilimi orasidagi dramatik kinoya kamayardi",["Asar she’riy doston bo‘lib qolardi","Panjara ramzi yo‘qolmasdi, lekin kuchayardi","Shmuel bosh qahramon bo‘lardi"],0,"Cheklangan idrok asarning muhim badiiy qurilishidir."],
+["Brunoning yakuniy qarori uning qaysi kamchiligini ham ochadi?","Xavf va vaziyat mohiyatini yetarlicha anglamasligini",["Do‘stlari yo‘qligini","O‘qishni bilmasligini","Oilasi bilan gaplashmasligini"],0,"Uning ezgu niyati bor, lekin vaziyatni tushunmaydi."],
+["Ota-onaning yangi uyga ko‘chish qarori bolalarga qanday ta’sir qiladi?","Ularni o‘zlari tanlamagan siyosiy va axloqiy muhit ichiga olib kiradi",["Ularni urushdan butunlay himoya qiladi","Ularni maktabdan ozod qiladi","Ularni Shmuelning oilasiga qarindosh qiladi"],0,"Bolalar kattalarning qarorlari oqibatida yangi muhitda qoladi."],
+["“Bir xil tug‘ilgan kun — turli taqdir” g‘oyasi qaysi mavzuga eng yaqin?","Tug‘ma insoniy tenglik va jamiyat yaratgan sun’iy tabaqalashuv",["Raqobat va sport","Ilm-fan va texnika","Sayohat va kashfiyot"],0,"Taqvimdagi tenglik va hayotdagi adolatsizlik qarama-qarshi qo‘yiladi."],
+["Asar yakunida o‘quvchida qoladigan asosiy savol qaysi?","Insonlar adolatsiz tizim oldida qanday mas’uliyat va tanlovga ega?",["Qaysi bola tezroq yuguradi?","Qaysi uy kattaroq?","Kimning kiyimi chiroyliroq?"],0,"Asar axloqiy javobgarlik haqida o‘ylashga undaydi."],
+["Brunoning “sarguzasht” deb qabul qilgan harakati aslida qanday?","Uning bolalarcha niyati tarixiy xavf va lager tizimi bilan to‘qnashadi",["Oddiy sayr","Maktab musobaqasi","Oilaviy bayram"],0,"Bola vaziyatni sarguzasht deb o‘ylaydi, o‘quvchi esa xavfni anglaydi."],
+["Asarda kattalar tilidagi mafkuraviy so‘zlar bilan bolalar idroki o‘rtasidagi tafovut nimani ko‘rsatadi?","Til odamlarning voqelikni qanday yashirishi yoki noto‘g‘ri talqin qilishini",["Til faqat bezak ekanini","Bolalar tarixni boshqarishini","So‘zlar hech qanday ta’sir qilmasligini"],0,"Nomlash va tushunish o‘rtasidagi tafovut asarning muhim qatlamidir."],
+["Nega Shmuel obrazi faqat Brunoning do‘sti sifatida emas, alohida shaxs sifatida ham muhim?","Uning oilasi, xotiralari va yo‘qotishlari borligi uni to‘laqonli inson sifatida ko‘rsatadi",["U faqat syujetni tezlatish uchun kerak","U hech qanday o‘tmishga ega emas","U faqat Bruno tasavvuridagi obraz"],0,"Shmuelning o‘z tarixi va oilaviy hayoti bor."],
+["Brunoning onasining ikkilanishi qaysi mavzuni kengaytiradi?","Yomonlikka bevosita qo‘shilmaslik bilan unga qarshi turish o‘rtasidagi farqni",["Bolalarning maktab tanlovini","Uy bezagi muammosini","Sportdagi halollikni"],0,"Onaning munosabati sukut va axloqiy qarshilik masalasini ko‘taradi."],
+["Asarda oddiy kundalik hayot tafsilotlari bilan lager voqeligi yonma-yon berilishi qanday ta’sir qiladi?","Oddiy oilaviy hayot va insoniyatga qarshi jinoyat o‘rtasidagi dahshatli tafovutni sezdiradi",["Lager voqealarini ahamiyatsiz qiladi","Hikoyani detektivga aylantiradi","Tarixiy mavzuni kulgiga aylantiradi"],0,"Qarama-qarshi muhitlar o‘quvchi ta’sirini kuchaytiradi."],
+["Asar nomi nega aynan bola kiyimiga urg‘u beradi?","Brunoning noto‘g‘ri tushunchasi orqali mahbuslik haqiqatini ochish uchun",["Moda haqida hikoya qilish uchun","Kiyim do‘konini reklama qilish uchun","Harbiy forma tarixini o‘rgatish uchun"],0,"Pijama deb atalgan kiyim aslida mahbus kiyimidir."],
+["Asardan chiqariladigan eng asosli xulosa qaysi?","Befarqlik va kamsituvchi mafkura insoniy fojialarga yo‘l ochishi mumkin",["Hamma nizolar bolalar o‘yini bilan tugaydi","Mansab har qanday ishni oqlaydi","Tarixiy voqealarni eslash shart emas"],0,"Asar xurofot, mas’uliyat va tarixiy xotira haqida ogohlantiradi."]
+]
+};
+
+const state={spin:{i:0,score:0,done:false,answered:false},tf:{i:0,score:0,done:false,answered:false},mc:{i:0,score:0,done:false,answered:false},puzzle:{i:0,score:0,done:false,answered:false}};
+let names=[],rotation=0,currentWinner="";
+const $=id=>document.getElementById(id);
+let activeGame="spin";
+function openGame(id){
+ activeGame=id;
+ document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x.id===id));
+ $("homePanel").classList.add("hide");$("finalPanel").classList.add("hide");
+ start(id);
+ document.querySelector(".game.active").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showHome(){
+ document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
+ $("finalPanel").classList.add("hide");$("homePanel").classList.remove("hide");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".game-card").forEach(b=>b.addEventListener("click",()=>openGame(b.dataset.game)));
+function shuffleCopy(a){return [...a]}
+function progress(type){let s=state[type], total=25;$(type+"Count").textContent=`Savol ${Math.min(s.i+1,total)} / 25`;$(type+"Score").textContent=`${s.score} / 100 ball`;$(type+"Prog").style.width=(s.i/25*100)+"%"}
+function showFinal(type){let s=state[type];s.done=true;$("finalPanel").classList.remove("hide");$("finalTitle").textContent=({spin:"Baraban o‘yini yakunlandi",tf:"To‘g‘ri / noto‘g‘ri yakunlandi",mc:"Bilimdon yakunlandi",puzzle:"Voqea jumboqi yakunlandi"})[type];$("finalScore").textContent=s.score+" / 100";let level=s.score>=92?"A’lo! Asar tafsilotlari va g‘oyalarini juda yaxshi tahlil qilding.":s.score>=76?"Juda yaxshi! Murakkab savollarning ko‘piga to‘g‘ri javob berding.":s.score>=56?"Yaxshi urinish. Ayrim voqealar va ramzlarni yana bir bor ko‘rib chiq.":"Asarni qayta o‘qib, qahramonlar va voqealar o‘rtasidagi bog‘lanishlarni tahlil qil."; $("finalText").textContent=level;$("finalPanel").scrollIntoView({behavior:"smooth",block:"center"})}
+function renderChoice(type,question,opts,correct,explain){let s=state[type];s.answered=false;progress(type);$(type+"Q").textContent=question;$(type+"F").classList.add("hide");$(type+"Next").disabled=true;let host=$(type+"A");host.innerHTML="";opts.forEach((o,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>{if(s.answered)return;s.answered=true;let ok=i===correct;if(ok)s.score+=4;b.classList.add(ok?"correct":"wrong");[...host.children].forEach((x,j)=>{x.disabled=true;if(j===correct)x.classList.add("correct")});let f=$(type+"F");f.className="feedback "+(ok?"good":"bad");f.textContent=(ok?"To‘g‘ri! +4 ball. ":"Noto‘g‘ri. 0 ball. ")+explain;$(type+"Next").disabled=false;$(type+"Score").textContent=`${s.score} / 100 ball`};host.appendChild(b)})}
+function renderTF(){let s=state.tf;if(s.i>=25)return showFinal("tf");let q=data.tf[s.i];s.answered=false;progress("tf");$("tfQ").textContent=q[0];$("tfF").classList.add("hide");$("tfNext").disabled=true;document.querySelectorAll("#tf .answer").forEach(b=>{b.disabled=false;b.className="answer";b.onclick=()=>{if(s.answered)return;s.answered=true;let ok=(b.dataset.v===q[1]);if(ok)s.score+=4;document.querySelectorAll("#tf .answer").forEach(x=>{x.disabled=true;if(x.dataset.v===q[1])x.classList.add("correct");else if(x===b)x.classList.add("wrong")});let f=$("tfF");f.className="feedback "+(ok?"good":"bad");f.textContent=(ok?"To‘g‘ri! +4 ball. ":"Noto‘g‘ri. 0 ball. ")+q[2];$("tfScore").textContent=`${s.score} / 100 ball`;$("tfNext").disabled=false}})}
+function renderMC(type){let s=state[type];if(s.i>=25)return showFinal(type);let q=data[type][s.i];let opts=q[2].map((v,i)=>({v,ok:i===q[3]}));opts.push({v:q[1],ok:true}); // question bank stores correct separately
+// normalize: correct answer plus three distractors
+let ordered=[{v:q[1],ok:true},...q[2].map(v=>({v,ok:false}))];
+// Deterministic shuffle per question
+for(let i=ordered.length-1;i>0;i--){let j=(s.i*7+i*3)%(i+1);[ordered[i],ordered[j]]=[ordered[j],ordered[i]]}
+renderChoice(type,q[0],ordered.map(x=>x.v),ordered.findIndex(x=>x.ok),q[4]);}
+function renderPuzzle(){renderMC("puzzle")}
+function next(type){let s=state[type];if(!s.answered)return;s.i++;if(type==="tf")renderTF();else if(type==="spin"){if(s.i>=25)showFinal(type);else{ $("spinCount").textContent=`Savol ${s.i+1} / 25`; $("spinQ").textContent="Keyingi ishtirokchini tanlash uchun barabanni aylantir."; $("spinA").innerHTML="";$("spinF").classList.add("hide");$("spinNext").disabled=true; s.answered=false; $("spinProg").style.width=(s.i/25*100)+"%";}}else if(type==="mc")renderMC(type);else renderPuzzle()}
+$("tfNext").onclick=()=>next("tf");$("mcNext").onclick=()=>next("mc");$("puzzleNext").onclick=()=>next("puzzle");
+function updateNames(){
+ names=[...document.querySelectorAll(".name-input")].map(x=>x.value.trim()).filter(Boolean);
+ $("chips").innerHTML="";
+ names.forEach(n=>{let el=document.createElement("span");el.className="chip";el.textContent=n;$("chips").appendChild(el)});
+ drawWheel();
+}
+function drawWheel(){
+ const g=$("wheelGroup");if(!g)return;g.innerHTML="";
+ const palette=["#24475a","#bd9852","#587987","#9c6e58","#344f61"];
+ const labels=Array.from({length:5},(_,i)=>names[i]||`Ism ${i+1}`);
+ for(let i=0;i<5;i++){
+  const a0=(-90+i*72)*Math.PI/180,a1=(-90+(i+1)*72)*Math.PI/180;
+  const x0=160+151*Math.cos(a0),y0=160+151*Math.sin(a0),x1=160+151*Math.cos(a1),y1=160+151*Math.sin(a1);
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d",`M160 160 L${x0} ${y0} A151 151 0 0 1 ${x1} ${y1} Z`);p.setAttribute("fill",palette[i]);p.setAttribute("stroke","#f7f3e9");p.setAttribute("stroke-width","3");g.appendChild(p);
+  const mid=(-90+i*72+36)*Math.PI/180,tx=160+92*Math.cos(mid),ty=160+92*Math.sin(mid);
+  const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",tx);t.setAttribute("y",ty);t.setAttribute("fill","#fff");t.setAttribute("font-size","13");t.setAttribute("font-weight","700");t.setAttribute("text-anchor","middle");t.textContent=labels[i].length>13?labels[i].slice(0,12)+"…":labels[i];g.appendChild(t);
+ }
+}
+$("saveNames").onclick=()=>{updateNames();$("winner").textContent=names.length?`${names.length} ta ism tayyor`:"Ism kiritilmadi";};
+$("clearNames").onclick=()=>{document.querySelectorAll(".name-input").forEach(x=>x.value="");updateNames();$("winner").textContent="Barabanni aylantir!"};
+function spinQuestion(){let s=state.spin;if(s.i>=25)return showFinal("spin");let q=data.spin[s.i];$("spinQ").textContent=q[0];$("spinF").classList.add("hide");$("spinA").innerHTML="";$("spinNext").disabled=true;s.answered=false;progress("spin");let choices=[q[1],...q[2]];for(let i=choices.length-1;i>0;i--){let j=(s.i*5+i*2)%(i+1);[choices[i],choices[j]]=[choices[j],choices[i]]}choices.forEach(v=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{if(s.answered)return;s.answered=true;let ok=v===q[1];if(ok)s.score+=4;[...$("spinA").children].forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add("correct");else if(x===b)x.classList.add("wrong")});let f=$("spinF");f.className="feedback "+(ok?"good":"bad");f.textContent=(ok?"To‘g‘ri! +4 ball. ":"Noto‘g‘ri. 0 ball. ")+q[1];$("spinScore").textContent=`${s.score} / 100 ball`;$("spinNext").disabled=false};$("spinA").appendChild(b)})}
+$("spinNext").onclick=()=>next("spin");
+$("spinBtn").onclick=()=>{
+ updateNames();
+ if(names.length!==5){$("winner").textContent="Baraban uchun aynan 5 ta ism kiriting!";return}
+ if(state.spin.i>=25){showFinal("spin");return}
+ // Tanlangan ismga mos sektorni yuqoridagi qizil ko‘rsatkich ostiga olib kelamiz.
+ const idx=Math.floor(Math.random()*5);
+ currentWinner=names[idx];
+ const targetBase=((324-idx*72)%360+360)%360;
+ const minimum=rotation+1440;
+ const turns=Math.ceil((minimum-targetBase)/360);
+ rotation=targetBase+Math.max(0,turns)*360;
+ $("wheel").style.transform=`rotate(${rotation}deg)`;
+ $("winner").textContent="Baraban aylanmoqda…";
+ $("spinBtn").disabled=true;
+ setTimeout(()=>{
+  // Ko‘rsatkich ostidagi sektor va natija matni aynan bir xil ismni ko‘rsatadi.
+  $("winner").textContent="Tanlandi: "+currentWinner;
+  $("spinBtn").disabled=false;
+  spinQuestion();
+ },3300);
+};
+function start(type){state[type]={i:0,score:0,done:false,answered:false};$("finalPanel").classList.add("hide");if(type==="tf")renderTF();if(type==="mc")renderMC("mc");if(type==="puzzle")renderPuzzle();if(type==="spin"){$("spinCount").textContent="Savol 1 / 25";$("spinScore").textContent="0 / 100 ball";$("spinProg").style.width="0%";$("spinQ").textContent="Barabanni aylantirib ishtirokchini tanlang."; $("spinA").innerHTML="";$("spinF").classList.add("hide");$("spinNext").disabled=true;$("winner").textContent="Barabanni aylantir!"}}
+$("retry").onclick=()=>{start(activeGame);$("finalPanel").classList.add("hide");$(activeGame).scrollIntoView({behavior:"smooth",block:"start"})};
+$("backGames").onclick=()=>showHome();
+["spin","tf","mc","puzzle"].forEach(start);drawWheel();
+</script>
+</body></html>
